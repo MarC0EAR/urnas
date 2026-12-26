@@ -1,0 +1,727 @@
+/* ====================================================
+1. IMPORTACIONES
+==================================================== */
+@import url('./bootstrap-icons.css');
+
+/* ====================================================
+   2. VARIABLES GLOBALES (Paleta Oficial IEE y Variantes)
+==================================================== */
+:root {
+    --iee-purple: #C126B8;  
+     /* Pantone Purple C */
+    --iee-purple-light: rgba(193, 38, 184, 0.08);  
+/* Variante suave para fondos */
+    --iee-purple-hover: #9e1d96;  
+ /* Variante oscura para estados hover */
+    
+    --iee-gold: #DFC9A2;  
+       /* Pantone 468 C */
+    --iee-gold-light: rgba(223, 201, 162, 0.25);  
+/* Variante dorada translúcida */
+    
+    --iee-black: #10181F;  
+      /* Pantone Black 6C */
+    --bg-light: #fbfbfb;
+}
+
+/* ====================================================
+   3. ESTILOS BASE Y PATRONES
+==================================================== */
+body {
+    font-family: 'Calibri', 'Montserrat', sans-serif;
+    background-color: var(--bg-light);
+    background-image: radial-gradient(var(--iee-purple-light) 2.5px, transparent 2.5px);
+    background-size: 30px 30px;
+    color: var(--iee-black);
+    overflow-x: hidden;
+}
+
+.bg-pattern { 
+    background-image: radial-gradient(var(--iee-purple-light) 2.5px, transparent 2.5px);  
+
+    background-size: 30px 30px;  
+
+}
+
+.font-montserrat { 
+   font-family: 'Montserrat', sans-serif;  
+
+}
+.font-calibri { 
+   font-family: 'Calibri', 'Montserrat', sans-serif;  
+
+}
+
+/* ====================================================
+   4. PANTALLA PRINCIPAL (Dashboard / Login)
+==================================================== */
+.auth-corner { 
+   position: absolute;  
+
+   top: 20px;  
+right: 30px;
+   opacity: 0.6;  
+
+   transition: all 0.5s ease;  
+
+   font-size: 0.8rem;  
+
+   letter-spacing: 1px;  
+
+   font-weight: 600;  
+
+}
+.auth-corner:hover { 
+   opacity: 1;  
+
+}
+.auth-corner a { 
+   color: var(--iee-purple);  
+
+   text-decoration: none;  
+
+   margin-left: 15px;  
+
+   text-transform: uppercase;  
+
+   font-family: 'Montserrat', sans-serif;  
+
+}
+.auth-corner a:hover { 
+   color: var(--iee-black);  
+
+}
+
+.main-wrapper { 
+   margin-top: -12vh;  
+
+}
+.logo-container { 
+   margin-bottom: 2rem;  
+
+   animation: float 3s ease-in-out infinite;  
+
+}
+.logo-container img { 
+   max-width: 280px;  
+
+   height: auto;  
+
+   filter: drop-shadow(5px 5px 0px var(--iee-gold));  
+
+   transition: transform 0.5s ease;  
+
+}
+.logo-container img:hover { 
+   transform: scale(1.05) rotate(-2deg);  
+
+}
+
+.game-title { 
+    font-family: 'Montserrat', sans-serif;  
+
+    font-weight: 900;  
+
+    font-size: 2.8rem;  
+
+    color: var(--iee-purple);  
+
+    text-shadow: 3px 3px 0px var(--iee-gold), 6px 6px 0px var(--iee-black);  
+
+    margin-bottom: 4rem;  
+
+    letter-spacing: 2px;  
+
+    text-transform: uppercase;  
+
+}
+
+@keyframes float { 
+    0%, 100% { transform: translateY(0);  
+} 
+    50% { transform: translateY(-8px);  
+} 
+}
+
+/* ====================================================
+   5. TARJETAS Y BOTONES GIGANTES (Con gradientes y matices)
+==================================================== */
+.neo-card, .btn-game { 
+    display: flex;  
+
+    flex-direction: column;  
+
+    align-items: center;  
+
+    justify-content: center;  
+
+    gap: 15px;  
+padding: 35px 20px;  
+
+    text-decoration: none;  
+
+    background-color: #ffffff;  
+
+    border: 4px solid;  
+
+    border-radius: 16px;  
+
+    font-weight: 700;  
+
+    text-transform: uppercase;  
+
+    letter-spacing: 1px;  
+
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);  
+
+    cursor: pointer;  
+
+    position: relative;  
+
+    overflow: hidden;
+}
+
+/* Efecto de brillo interior sutil al pasar el cursor */
+.neo-card::after {
+   content: '';
+   position: absolute;
+   top: 0;  
+
+   left: 0;  
+
+   width: 100%;  
+
+   height: 6px;
+   background: linear-gradient(90deg, var(--iee-purple), var(--iee-gold));
+   opacity: 0;
+   transition: opacity 0.5s ease;
+}
+.neo-card:hover::after { 
+   opacity: 1;  
+
+}
+
+.neo-card:active, .btn-game:active { 
+   transform: translate(6px, 6px) !important;  
+
+   box-shadow: 0px 0px 0px transparent !important;  
+
+}
+
+.neo-icon, .btn-game i { 
+   font-size: 3.5rem;  
+
+   line-height: 1;  
+
+   transition: transform .5s ease;  
+
+}
+.neo-card:hover .neo-icon, .btn-game:hover i { 
+   transform: scale(1.15) rotate(-5deg);  
+
+}
+
+/* Tarjeta 1: Morado Institucional (Elegante y Sólido) */
+.card-guinda, .btn-admin {
+    background: #ffffff71;  
+/* Botón blanco por defecto */
+    border-color: var(--iee-gold);  
+/* Borde dorado */
+    color: var(--iee-purple);  
+/* Letras moradas */
+    box-shadow: 8px 8px 0px  rgba(193, 38, 184, 0.4);  
+/* Sombra inicial (puedes cambiarla a var(--iee-gold) si prefieres) */
+    
+    transition: all 0.5s ease-in-out;
+}
+
+.card-guinda:hover, .btn-admin:hover { 
+    color: #ffffff;  
+/* Letras blancas */
+    border-color: var(--iee-black);  
+/* Borde negro */
+    box-shadow: 12px 12px 0px var(--iee-black);  
+/* Sombra negra */
+    
+    /* Efecto de difuminación en esquinas contrarias */
+    background: radial-gradient(circle at top left, var(--iee-purple) 10%, transparent 80%),
+                radial-gradient(circle at bottom right, var(--iee-gold) 10%, var(--iee-purple-hover) 90%);
+    
+    transform: translate(-3px, -3px);  
+
+}
+/* Tarjeta 2: Dorado Arena (Contraste distinguible con texto oscuro) */
+.card-dorado, .btn-query { 
+   border-color: var(--iee-gold);  
+
+   color: var(--iee-gold);  
+
+   box-shadow: 8px 8px 0px var(--iee-gold);  
+
+   background: linear-gradient(135deg, #ffffff 5%, var(--iee-gold-light, #fcf8ee) 100%);  
+
+   transition: all 0.5s ease-in-out;
+}
+
+.card-dorado:hover, .btn-query:hover { 
+   background-color: var(--iee-gold);
+   color: #ffffff;  
+
+   transform: translate(-3px, -3px);
+   box-shadow: 12px 12px 0px var(--iee-black);  
+/* O ajusta al color de sombra que prefieras */
+}
+/* Tarjeta 3: Variante con transparencia de Morado (Permitida por manual para diversificar módulos) */
+.card-magenta, .btn-vote { 
+   border-color: var(--iee-purple);  
+
+   color: var(--iee-purple);  
+
+   box-shadow: 8px 8px 0px rgba(193, 38, 184, 0.4);  
+
+   background: linear-gradient(135deg, #ffffff 5%, var(--iee-purple-light) 100%);  
+
+}
+.card-magenta:hover, .btn-vote:hover { 
+   background-color: var(--iee-purple-hover);  
+
+   color: #ffffff;  
+
+   transform: translate(-3px, -3px);  
+
+   box-shadow: 12px 12px 0px var(--iee-black);  
+
+}
+
+/* Tarjeta 4: Grafito / Negro Institucional (Fuerza y Sobriedad) */
+.card-grafito { 
+   border-color: var(--iee-black);  
+
+   color: var(--iee-black);  
+
+   box-shadow: 8px 8px 0px var(--iee-black);  
+
+   background: linear-gradient(135deg, #ffffff 5%, rgba(16, 24, 31, 0.03) 100%);  
+
+}
+.card-grafito:hover { 
+   background-color: var(--iee-black);  
+
+   color: #ffffff;  
+
+   transform: translate(-3px, -3px);  
+
+   box-shadow: 12px 12px 0px var(--iee-gold);  
+
+}
+
+/* ====================================================
+   6. TABLAS NEO-BRUTALISTAS (Diseño corporativo pulido)
+==================================================== */
+.neo-table-container { 
+   background-color: #ffffff;  
+
+   border: 4px solid var(--iee-black);  
+
+   border-radius: 14px;  
+
+   box-shadow: 10px 10px 0px var(--iee-purple);  
+
+   overflow-x: auto;  
+
+}
+.neo-table { 
+   width: 100%;  
+
+   border-collapse: collapse;  
+
+}
+.neo-table th { 
+   background-color: var(--iee-black);  
+
+   color: #ffffff;  
+
+   font-family: 'Montserrat', sans-serif;  
+
+   text-transform: uppercase;  
+
+   font-size: 0.9rem;  
+
+   padding: 1.3rem 1rem;  
+
+   letter-spacing: 1.5px;  
+
+   border-bottom: 4px solid var(--iee-gold);  
+
+   white-space: nowrap;  
+
+}
+.neo-table td { 
+   padding: 1.1rem 1rem;  
+
+   font-family: 'Calibri', sans-serif;  
+
+   font-weight: 700;  
+color: var(--iee-black);  
+
+   border-bottom: 2px solid #f3f4f6;  
+
+   vertical-align: middle;  
+
+}
+.neo-table tr:hover td { 
+   background-color: var(--iee-purple-light);  
+
+}
+
+/* ====================================================
+   7. ETIQUETAS (BADGES) Y BOTONES SECUNDARIOS
+==================================================== */
+.neo-badge { padding: 0.4rem 0.9rem;  
+border-radius: 8px;  
+font-size: 0.75rem;  
+font-weight: 900;  
+text-transform: uppercase;  
+border: 2px solid;  
+box-shadow: 3px 3px 0px;  
+font-family: 'Montserrat', sans-serif;  
+}
+.badge-active { background-color: #e8f5e9;  
+color: #2e7d32;  
+border-color: #2e7d32;  
+box-shadow-color: #2e7d32;  
+}
+.badge-pending{ background-color: #ffebee;  
+color: #ff9900;  
+border-color: #ff9900;  
+box-shadow-color: #ff9900;  
+}
+.badge-inactive { background-color: #ffebee;  
+color: #c62828;  
+border-color: #c62828;  
+box-shadow-color: #c62828;  
+}
+
+.neo-btn-sm { display: inline-flex;  
+align-items: center;  
+justify-content: center;  
+width: 38px;  
+height: 38px;  
+border: 2px solid;  
+border-radius: 10px;  
+background-color: #ffffff;  
+transition: all 0.1s ease;  
+cursor: pointer;  
+}
+.neo-btn-sm:active { transform: translate(3px, 3px);  
+box-shadow: 0px 0px 0px transparent !important;  
+}
+
+.btn-edit { border-color: var(--iee-gold);  
+color: var(--iee-black);  
+background-color: var(--iee-gold-light);  
+box-shadow: 3px 3px 0px var(--iee-gold);  
+} 
+.btn-edit:hover { background-color: var(--iee-gold);  
+color: var(--iee-black);  
+}
+
+/* NUEVO BOTÓN DE DESACTIVAR (Reemplaza al btn-delete) */
+.btn-deactivate { border-color: var(--iee-black);  
+color: var(--iee-black);  
+box-shadow: 3px 3px 0px var(--iee-black);  
+} 
+.btn-deactivate:hover { background-color: #d32f2f;  
+color: white;  
+}
+
+.btn-delete { border-color: var(--iee-black);  
+color: var(--iee-black);  
+box-shadow: 3px 3px 0px var(--iee-black);  
+} 
+.btn-delete:hover { background-color: var(--iee-black);  
+color: white;  
+}
+
+.btn-activate { border-color: #2e7d32;  
+color: #2e7d32;  
+box-shadow: 3px 3px 0px #2e7d32;  
+} 
+.btn-activate:hover { background-color: #2e7d32;  
+color: white;  
+}
+
+.neo-btn-primary { 
+    background-color: #ffffff;  
+
+    border: 3px solid var(--iee-purple);  
+
+    color: var(--iee-purple);  
+
+    box-shadow: 6px 6px 0px var(--iee-purple);  
+
+    font-family: 'Montserrat', sans-serif;  
+
+    font-weight: 800;  
+
+    text-transform: uppercase;  
+
+    padding: 0.75rem 1.5rem;  
+
+    border-radius: 12px;  
+
+    transition: all 0.15s ease;  
+
+}
+.neo-btn-primary:hover { background-color: var(--iee-purple);  
+color: white;  
+transform: translate(-2px, -2px);  
+box-shadow: 8px 8px 0px var(--iee-gold);  
+}
+.neo-btn-primary:active { transform: translate(3px, 3px);  
+box-shadow: 0px 0px 0px transparent;  
+}
+
+/* ====================================================
+   8. PAGINACIÓN
+==================================================== */
+.pagination { display: flex;  
+list-style: none;  
+padding: 0;  
+margin: 0;  
+gap: 0.5rem;  
+align-items: center;  
+justify-content: flex-end;  
+flex-wrap: wrap;  
+}
+.page-item .page-link { display: flex;  
+align-items: center;  
+justify-content: center;  
+padding: 0.5rem 1.1rem;  
+color: var(--iee-purple);  
+background-color: #ffffff;  
+border: 2px solid var(--iee-purple);  
+border-radius: 10px;  
+font-family: 'Montserrat', sans-serif;  
+font-weight: 800;  
+text-decoration: none;  
+box-shadow: 3px 3px 0px var(--iee-gold);  
+transition: all 0.1s ease;  
+}
+.page-item.active .page-link { background-color: var(--iee-purple);  
+color: #ffffff;  
+box-shadow: 3px 3px 0px var(--iee-black);  
+pointer-events: none;  
+}
+.page-item.disabled .page-link { color: #a0aec0;  
+border-color: #cbd5e1;  
+box-shadow: none;  
+pointer-events: none;  
+background-color: #f8fafc;  
+}
+.page-item:not(.disabled):not(.active) .page-link:hover { background-color: var(--iee-purple);  
+color: #ffffff;  
+transform: translate(-2px, -2px);  
+box-shadow: 5px 5px 0px var(--iee-gold);  
+}
+.page-item:not(.disabled):not(.active) .page-link:active { transform: translate(2px, 2px);  
+box-shadow: 0px 0px 0px transparent;  
+}
+
+/* ====================================================a
+   9. MODALES Y FORMULARIOS
+==================================================== */
+.modal-content.neo-modal { border: 4px solid var(--iee-black);  
+border-radius: 16px;  
+background-color: var(--bg-light);  
+box-shadow: 14px 14px 0px var(--iee-purple);  
+}
+.neo-modal-header { border-bottom: 4px solid var(--iee-gold);  
+background-color: var(--iee-black);  
+color: white;  
+border-top-left-radius: 12px;  
+border-top-right-radius: 12px;  
+}
+.neo-modal-title { font-family: 'Montserrat', sans-serif;  
+font-weight: 800;  
+letter-spacing: 1px;  
+text-transform: uppercase;  
+}
+.btn-close-neo { background-color: white;  
+opacity: 1;  
+border: 2px solid var(--iee-black);  
+border-radius: 6px;  
+}
+
+.neo-input { border: 3px solid var(--iee-purple);  
+border-radius: 10px;  
+font-weight: 600;  
+padding: 12px;  
+font-family: 'Calibri', sans-serif;  
+background-color: #fff;  
+}
+.neo-input:focus { box-shadow: 4px 4px 0px var(--iee-gold);  
+border-color: var(--iee-black);  
+outline: none;  
+}
+.neo-label { font-family: 'Montserrat', sans-serif;  
+font-weight: 800;  
+color: var(--iee-black);  
+text-transform: uppercase;  
+font-size: 0.85rem;  
+letter-spacing: 1px;  
+}
+
+.neo-btn-submit { background-color: var(--iee-purple);  
+color: white;  
+border: 3px solid var(--iee-black);  
+font-family: 'Montserrat', sans-serif;  
+font-weight: 800;  
+text-transform: uppercase;  
+padding: 12px 24px;  
+border-radius: 10px;  
+box-shadow: 6px 6px 0px var(--iee-black);  
+transition: all 0.1s ease;  
+width: 100%;  
+}
+.neo-btn-submit:hover { background-color: var(--iee-purple-hover);  
+color: white;  
+box-shadow: 6px 6px 0px var(--iee-gold);  
+}
+.neo-btn-submit:active { transform: translate(4px, 4px);  
+box-shadow: 0px 0px 0px transparent;  
+}
+/* ==========================================================================
+   ESTILOS NEO-BRUTALISTAS PARA DATATABLES (UNIVERSAL)
+   ========================================================================== */
+
+/* Ajustes generales de la tabla para que no se desborde */
+.neo-table-container {
+    overflow-x: hidden;
+}
+
+.dataTables_wrapper table.neo-table,
+.dataTables_wrapper table.dataTable {
+    width: 100% !important;
+    margin: 0 !important; /* Importante para quitar espacios */
+    margin-top: 0 !important; /* Elimina espacio entre buscador y cabecera */
+    border-top: none !important; /* Elimina línea blanca superior */
+    border-bottom: none !important;
+}
+
+/* Quita el borde blanco de la fila de títulos */
+.dataTables_wrapper table thead th,
+.dataTables_wrapper table thead tr {
+    border-top: none !important;
+}
+
+.dataTables_wrapper table.neo-table th,
+.dataTables_wrapper table.neo-table td {
+    padding: 8px 6px !important;
+    vertical-align: middle;
+}
+
+.dataTables_wrapper table.neo-table td {
+    white-space: normal;
+}
+
+/* Barra superior (Buscador): Mismo color que la cabecera para fusionarse */
+.dataTables_wrapper .neo-dt-top {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 10px 12px;
+    background-color: var(--dt-head-bg, var(--iee-black));
+    color: var(--dt-head-color, #fff);
+    border-bottom: none !important; /* Refuerzo para eliminar la línea blanca */
+}
+
+.dataTables_wrapper .dataTables_filter label {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    color: inherit;
+}
+
+.dataTables_wrapper .dataTables_filter input {
+    margin: 0 !important;
+    min-width: 240px;
+    background-color: #fff;
+    border: 2px solid var(--iee-gold);
+    border-radius: 6px;
+    padding: 4px 10px;
+    outline: none;
+    color: #000;
+}
+
+.dataTables_wrapper .dataTables_filter input:focus {
+    box-shadow: 3px 3px 0px var(--iee-gold);
+}
+
+/* Barra inferior (Información y Paginación) */
+.dataTables_wrapper .neo-dt-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+}
+
+.dataTables_wrapper .dataTables_info {
+    padding: 0 !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .pagination {
+    margin: 0;
+}
+
+.dataTables_wrapper .page-item.active .page-link {
+    background-color: var(--iee-purple);
+    border-color: var(--iee-purple);
+    color: #fff !important;
+}
+
+.dataTables_wrapper .page-link {
+    color: var(--iee-purple);
+}
+/* ==========================================================================
+   ESTILOS NEO-BRUTALISTAS PARA PAGINACIÓN NATIVA DE LARAVEL/BOOTSTRAP
+   ========================================================================== */
+.pagination {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 1rem;
+    margin-left: 24px;
+}
+
+.pagination .page-item .page-link {
+    border: 2px solid var(--iee-black, #000) !important;
+    color: var(--iee-black, #000);
+    font-weight: 800;
+    border-radius: 6px;
+    padding: 8px 14px;
+    box-shadow: 2px 2px 0px var(--iee-black, #000);
+    transition: all 0.2s ease;
+    background-color: #fff;
+}
+
+.pagination .page-item .page-link:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0px var(--iee-black, #000);
+    background-color: var(--iee-gold, #FACC15);
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--iee-purple, #C126B8) !important;
+    color: #fff !important;
+    border-color: var(--iee-black, #000) !important;
+}
+
+.pagination .page-item.disabled .page-link {
+    opacity: 0.6;
+    box-shadow: none;
+    pointer-events: none;
+    background-color: #f3f4f6;
+}

@@ -1,0 +1,18 @@
+/* 1. Importaciones (Siempre deben ir hasta arriba) */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css');
+
+/* 2. Directivas de Tailwind (Las que ya tenías) */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 3. Clases personalizadas (Siempre deben ir debajo de Tailwind) */
+@layer utilities {
+    .font-montserrat {
+        font-family: 'Montserrat', sans-serif;
+    }
+    .font-calibri {
+        font-family: 'Calibri', 'Montserrat', sans-serif;
+    }
+}
